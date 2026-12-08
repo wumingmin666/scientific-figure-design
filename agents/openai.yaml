@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific Figure Design"
+  short_description: "Design and reconstruct editable scientific figures"
+  default_prompt: "Use $scientific-figure-design to design an accurate, editable scientific figure with explicit approval gates."

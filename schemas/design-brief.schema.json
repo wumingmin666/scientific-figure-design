@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/scientific-figure-design/design-brief.schema.json",
+  "title": "Scientific Figure Design Brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "version", "scientific_content_version", "objective", "target_use", "canvas", "layout", "design_tokens", "label_mode", "locks", "negative_constraints"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "version": {"type": "string"}, "scientific_content_version": {"type": "string"},
+    "objective": {"type": "string", "minLength": 1},
+    "target_use": {"type": "object", "required": ["medium", "audience"], "properties": {"medium": {"type": "string"}, "venue": {"type": ["string", "null"]}, "audience": {"type": "string"}}, "additionalProperties": false},
+    "canvas": {"type": "object", "required": ["aspect_ratio", "orientation"], "properties": {"aspect_ratio": {"type": "string", "pattern": "^[0-9.]+:[0-9.]+$"}, "orientation": {"enum": ["landscape", "portrait", "square"]}, "target_width_mm": {"type": ["number", "null"], "exclusiveMinimum": 0}, "target_height_mm": {"type": ["number", "null"], "exclusiveMinimum": 0}}, "additionalProperties": false},
+    "layout": {"type": "object", "required": ["pattern", "reading_order", "regions"], "properties": {"pattern": {"type": "string"}, "reading_order": {"type": "array", "items": {"type": "string"}}, "regions": {"type": "array", "items": {"type": "object", "required": ["id", "purpose", "bounds"], "properties": {"id": {"type": "string"}, "purpose": {"type": "string"}, "bounds": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}, "minItems": 4, "maxItems": 4}}, "additionalProperties": false}}}, "additionalProperties": false},
+    "design_tokens": {"type": "object", "required": ["palette", "typography", "strokes", "spacing"], "properties": {"palette": {"type": "object", "additionalProperties": {"type": "string"}}, "typography": {"type": "object", "additionalProperties": {"type": ["string", "number"]}}, "strokes": {"type": "object", "additionalProperties": {"type": ["string", "number"]}}, "spacing": {"type": "object", "additionalProperties": {"type": "number"}}}, "additionalProperties": false},
+    "label_mode": {"enum": ["exact", "placeholder", "text_free"]},
+    "locks": {"type": "object", "required": ["scientific", "design"], "properties": {"scientific": {"type": "array", "items": {"type": "string"}}, "design": {"type": "array", "items": {"type": "object", "required": ["target", "property", "value"], "properties": {"target": {"type": "string"}, "property": {"type": "string"}, "value": {}, "reason": {"type": ["string", "null"]}}, "additionalProperties": false}}}, "additionalProperties": false},
+    "negative_constraints": {"type": "array", "items": {"type": "string"}},
+    "open_questions": {"type": "array", "items": {"type": "string"}}
+  }
+}

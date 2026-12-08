@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/scientific-figure-design/revision.schema.json",
+  "title": "Concept Revision Plan and Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "revision_id", "base_version", "strategy", "requests", "target_ids", "preserved_ids", "allowed_dependent_adjustments", "acceptance_criteria", "result"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "revision_id": {"type": "string", "pattern": "^REV-[0-9]{3,}$"}, "base_version": {"type": "string"},
+    "strategy": {"enum": ["local_edit", "regional_regeneration", "deterministic_redraw", "global_regeneration"]},
+    "requests": {"type": "array", "items": {"type": "object", "required": ["id", "category", "interpretation"], "properties": {"id": {"type": "string"}, "category": {"enum": ["scientific", "structure", "layout", "style", "color", "typography", "local", "global"]}, "original": {"type": ["string", "null"]}, "interpretation": {"type": "string"}}, "additionalProperties": false}},
+    "target_ids": {"type": "array", "items": {"type": "string"}}, "preserved_ids": {"type": "array", "items": {"type": "string"}},
+    "allowed_dependent_adjustments": {"type": "array", "items": {"type": "string"}}, "acceptance_criteria": {"type": "array", "items": {"type": "string"}},
+    "invalidates_gates": {"type": "array", "items": {"enum": ["A", "B", "C"]}, "uniqueItems": true},
+    "result": {"type": "object", "required": ["status", "intended_changes", "dependent_changes", "unintended_changes"], "properties": {"status": {"enum": ["planned", "generated", "accepted", "rejected"]}, "output_version": {"type": ["string", "null"]}, "intended_changes": {"type": "array", "items": {"type": "string"}}, "dependent_changes": {"type": "array", "items": {"type": "string"}}, "unintended_changes": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false}
+  }
+}

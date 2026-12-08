@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "version": "FS-SMOKE-001",
+  "source_versions": {"scientific_content": "SC-SMOKE", "design_brief": "DB-SMOKE", "approved_concept": "CONCEPT-SMOKE"},
+  "document": {"units": "pt", "width": 360, "height": 180, "color_mode": "RGB", "color_profile": null, "layers_order": ["02_STRUCTURE", "03_CONNECTORS", "04_TEXT"]},
+  "tokens": {"colors": {"background": "#FFFFFF", "text": "#1F2937", "primary": "#56B4E9"}, "typography": {"family": "Arial", "body_pt": 10}, "strokes": {"default_pt": 1}, "spacing": {"unit_pt": 4}},
+  "layers": [
+    {"id": "L-02", "name": "02_STRUCTURE", "visible": true, "locked": false, "printable": true},
+    {"id": "L-03", "name": "03_CONNECTORS", "visible": true, "locked": false, "printable": true},
+    {"id": "L-04", "name": "04_TEXT", "visible": true, "locked": false, "printable": true}
+  ],
+  "objects": [
+    {"id": "OBJ-001", "type": "rounded_rectangle", "layer_id": "L-02", "bounds": {"x": 30, "y": 55, "width": 100, "height": 50}, "reconstruction": "native_vector", "scientific_ids": ["SCI-001"], "decorative": false, "style": {"fill": "#56B4E9", "stroke": "#1F2937", "radius": 8}, "content": null, "asset_id": null, "ports": {"right": [1, 0.5]}},
+    {"id": "OBJ-002", "type": "rounded_rectangle", "layer_id": "L-02", "bounds": {"x": 230, "y": 55, "width": 100, "height": 50}, "reconstruction": "native_vector", "scientific_ids": ["SCI-002"], "decorative": false, "style": {"fill": "#E69F00", "stroke": "#1F2937", "radius": 8}, "content": null, "asset_id": null, "ports": {"left": [0, 0.5]}},
+    {"id": "TXT-001", "type": "text", "layer_id": "L-04", "bounds": {"x": 47, "y": 80, "width": 65, "height": 12}, "reconstruction": "native_vector", "scientific_ids": ["SCI-001"], "decorative": false, "style": {"fill": "#1F2937", "font_size": 10}, "content": "Input", "asset_id": null, "ports": {}},
+    {"id": "TXT-002", "type": "text", "layer_id": "L-04", "bounds": {"x": 247, "y": 80, "width": 65, "height": 12}, "reconstruction": "native_vector", "scientific_ids": ["SCI-002"], "decorative": false, "style": {"fill": "#1F2937", "font_size": 10}, "content": "Output", "asset_id": null, "ports": {}}
+  ],
+  "connectors": [
+    {"id": "CONN-001", "relation_id": "REL-001", "source": {"object_id": "OBJ-001", "port": "right"}, "target": {"object_id": "OBJ-002", "port": "left"}, "routing": "straight", "directed": true, "label": null, "style": {"stroke": "#1F2937", "stroke_width": 1}}
+  ],
+  "assets": [],
+  "exports": [{"format": "AI", "path": "reconstruction/smoke.ai", "dpi": null, "transparent": null}]
+}

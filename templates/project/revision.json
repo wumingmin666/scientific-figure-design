@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "revision_id": "REV-001",
+  "base_version": "CONCEPT-001",
+  "strategy": "local_edit",
+  "requests": [],
+  "target_ids": [],
+  "preserved_ids": [],
+  "allowed_dependent_adjustments": [],
+  "acceptance_criteria": [],
+  "invalidates_gates": ["B", "C"],
+  "result": {"status": "planned", "output_version": null, "intended_changes": [], "dependent_changes": [], "unintended_changes": []}
+}

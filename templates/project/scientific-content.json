@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "version": "SC-001",
+  "message": "Replace with the single scientific takeaway the figure must communicate.",
+  "sources": [],
+  "entities": [],
+  "relations": [],
+  "equations": [],
+  "uncertainties": [
+    {"id": "U-001", "question": "Which scientific details remain unresolved?", "severity": "major", "status": "open", "resolution": null}
+  ]
+}

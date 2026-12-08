@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/scientific-figure-design/validation-report.schema.json",
+  "title": "Figure Validation Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "version", "artifact_versions", "checks", "issues", "release"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "version": {"type": "string"},
+    "artifact_versions": {"type": "array", "items": {"type": "object", "required": ["path", "version", "sha256"], "properties": {"path": {"type": "string"}, "version": {"type": "string"}, "sha256": {"type": ["string", "null"]}}, "additionalProperties": false}},
+    "checks": {"type": "array", "items": {"type": "object", "required": ["id", "domain", "name", "status", "severity", "method", "evidence"], "properties": {"id": {"type": "string", "pattern": "^CHK-[0-9]{3,}$"}, "domain": {"enum": ["scientific", "visual", "accessibility", "vector", "publication", "provenance", "export", "adapter"]}, "name": {"type": "string"}, "status": {"enum": ["passed", "failed", "warning", "not_run", "not_applicable"]}, "severity": {"enum": ["critical", "major", "minor", "info"]}, "method": {"enum": ["automated", "visual", "source_comparison", "manual"]}, "evidence": {"type": "array", "items": {"type": "string"}}, "reason_not_run": {"type": ["string", "null"]}}, "additionalProperties": false}},
+    "issues": {"type": "array", "items": {"type": "object", "required": ["id", "check_id", "severity", "description", "status"], "properties": {"id": {"type": "string", "pattern": "^ISS-[0-9]{3,}$"}, "check_id": {"type": "string"}, "severity": {"enum": ["critical", "major", "minor", "info"]}, "description": {"type": "string"}, "object_ids": {"type": "array", "items": {"type": "string"}}, "status": {"enum": ["open", "fixed", "waived", "not_applicable"]}, "waiver": {"type": ["object", "null"]}}, "additionalProperties": false}},
+    "release": {"type": "object", "required": ["decision", "blocking_issue_ids", "unverified_items"], "properties": {"decision": {"enum": ["blocked", "conditional", "ready"]}, "blocking_issue_ids": {"type": "array", "items": {"type": "string"}}, "unverified_items": {"type": "array", "items": {"type": "string"}}, "notes": {"type": ["string", "null"]}}, "additionalProperties": false}
+  }
+}

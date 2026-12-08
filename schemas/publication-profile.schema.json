@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/scientific-figure-design/publication-profile.schema.json",
+  "title": "Publication Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "version", "target", "evidence", "constraints", "ai_policy"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "version": {"type": "string"},
+    "target": {"type": "object", "required": ["name", "medium"], "properties": {"name": {"type": "string"}, "medium": {"enum": ["journal", "conference", "presentation", "poster", "proposal", "other"]}}, "additionalProperties": false},
+    "evidence": {"type": "array", "items": {"type": "object", "required": ["source", "accessed_at"], "properties": {"source": {"type": "string"}, "accessed_at": {"type": "string", "format": "date"}, "notes": {"type": ["string", "null"]}}, "additionalProperties": false}},
+    "constraints": {"type": "array", "items": {"type": "object", "required": ["id", "category", "rule", "required"], "properties": {"id": {"type": "string"}, "category": {"enum": ["dimensions", "resolution", "format", "color", "font", "line", "file_size", "accessibility", "other"]}, "rule": {"type": "string"}, "required": {"type": "boolean"}, "value": {}}, "additionalProperties": false}},
+    "ai_policy": {"type": "object", "required": ["known", "disclosure_required"], "properties": {"known": {"type": "boolean"}, "disclosure_required": {"type": ["boolean", "null"]}, "rule": {"type": ["string", "null"]}}, "additionalProperties": false},
+    "export_targets": {"type": "array", "items": {"type": "object", "required": ["format"], "properties": {"format": {"enum": ["AI", "PDF", "SVG", "PNG", "TIFF", "EPS"]}, "dpi": {"type": ["integer", "null"]}, "color_mode": {"type": ["string", "null"]}, "font_policy": {"type": ["string", "null"]}}, "additionalProperties": false}}
+  }
+}

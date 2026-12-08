@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "version": "VR-001",
+  "artifact_versions": [],
+  "checks": [
+    {"id": "CHK-001", "domain": "adapter", "name": "Illustrator smoke test", "status": "not_run", "severity": "major", "method": "automated", "evidence": [], "reason_not_run": "No local Illustrator execution has been performed."}
+  ],
+  "issues": [],
+  "release": {"decision": "blocked", "blocking_issue_ids": [], "unverified_items": ["Illustrator execution", "editable source inspection", "export inspection"], "notes": "Template state; run actual validation before release."}
+}

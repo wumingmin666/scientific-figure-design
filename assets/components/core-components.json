@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "components": [
+    {"id": "process-module", "primitive": "rounded_rectangle", "ports": {"left": [0, 0.5], "right": [1, 0.5], "top": [0.5, 0], "bottom": [0.5, 1]}},
+    {"id": "data-store", "primitive": "cylinder", "ports": {"left": [0, 0.5], "right": [1, 0.5]}},
+    {"id": "annotation-callout", "primitive": "rounded_rectangle", "ports": {"anchor": [0, 0.5]}}
+  ],
+  "note": "The base JSX engine directly implements process-module geometry; other components require expansion into native paths before execution."
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Okabe-Ito-derived scientific palette",
+  "background": "#FFFFFF",
+  "text": "#1F2937",
+  "blue": "#0072B2",
+  "orange": "#E69F00",
+  "sky": "#56B4E9",
+  "green": "#009E73",
+  "yellow": "#F0E442",
+  "vermillion": "#D55E00",
+  "purple": "#CC79A7",
+  "usage_note": "Pair color with labels, shapes, or line styles; verify contrast at target size."
+}

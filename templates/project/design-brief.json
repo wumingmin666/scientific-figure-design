@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "version": "DB-001",
+  "scientific_content_version": "SC-001",
+  "objective": "Replace with the figure's communication objective.",
+  "target_use": {"medium": "journal", "venue": null, "audience": "domain researchers"},
+  "canvas": {"aspect_ratio": "16:9", "orientation": "landscape", "target_width_mm": null, "target_height_mm": null},
+  "layout": {"pattern": "left-to-right process", "reading_order": [], "regions": []},
+  "design_tokens": {
+    "palette": {"background": "#FFFFFF", "text": "#1F2937", "primary": "#2563EB", "accent": "#D97706"},
+    "typography": {"family": "Arial", "body_pt": 8, "heading_pt": 10},
+    "strokes": {"default_pt": 0.75, "connector_pt": 0.75},
+    "spacing": {"unit_pt": 4, "panel_gap_pt": 12}
+  },
+  "label_mode": "exact",
+  "locks": {"scientific": [], "design": []},
+  "negative_constraints": ["Do not invent quantitative data", "Do not change relation direction"],
+  "open_questions": []
+}

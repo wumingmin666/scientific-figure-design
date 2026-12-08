@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/scientific-figure-design/generation-spec.schema.json",
+  "title": "Concept Generation Specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "version", "design_brief_version", "mode", "canvas", "regions", "objects", "prompt_sections", "negative_constraints", "acceptance_checks", "max_auto_retries"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "version": {"type": "string"}, "design_brief_version": {"type": "string"},
+    "mode": {"enum": ["whole_figure", "multiple_candidates", "regional", "deterministic_assembly"]},
+    "canvas": {"type": "object", "required": ["width_px", "height_px", "background"], "properties": {"width_px": {"type": "integer", "minimum": 256}, "height_px": {"type": "integer", "minimum": 256}, "background": {"type": "string"}}, "additionalProperties": false},
+    "regions": {"type": "array", "items": {"type": "object", "required": ["id", "bounds", "description"], "properties": {"id": {"type": "string"}, "bounds": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}, "minItems": 4, "maxItems": 4}, "description": {"type": "string"}}, "additionalProperties": false}},
+    "objects": {"type": "array", "items": {"type": "object", "required": ["id", "scientific_ids", "region_id", "description"], "properties": {"id": {"type": "string"}, "scientific_ids": {"type": "array", "items": {"type": "string"}}, "region_id": {"type": "string"}, "description": {"type": "string"}, "exact_label": {"type": ["string", "null"]}}, "additionalProperties": false}},
+    "references": {"type": "array", "items": {"type": "object", "required": ["path", "role"], "properties": {"path": {"type": "string"}, "role": {"enum": ["content", "style", "layout", "element", "sketch"]}, "notes": {"type": ["string", "null"]}}, "additionalProperties": false}},
+    "prompt_sections": {"type": "object", "additionalProperties": {"type": "string"}},
+    "negative_constraints": {"type": "array", "items": {"type": "string"}},
+    "acceptance_checks": {"type": "array", "items": {"type": "string"}},
+    "max_auto_retries": {"type": "integer", "minimum": 0, "maximum": 2}
+  }
+}

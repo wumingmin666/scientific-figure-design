@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "version": "PP-001",
+  "target": {"name": "Unspecified venue", "medium": "journal"},
+  "evidence": [],
+  "constraints": [],
+  "ai_policy": {"known": false, "disclosure_required": null, "rule": null},
+  "export_targets": [
+    {"format": "PDF", "dpi": null, "color_mode": "RGB", "font_policy": "embed when permitted"},
+    {"format": "PNG", "dpi": 300, "color_mode": "RGB", "font_policy": null}
+  ]
+}

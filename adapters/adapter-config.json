@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "selection_order": ["connected", "native", "bundled_mcp", "manual"],
+  "native": {
+    "windows": {"runner": "native/windows/run-illustrator.ps1", "transport": "COM", "engine": "engine/main.jsx"},
+    "macos": {"runner": "native/macos/run-illustrator.applescript", "transport": "AppleScript", "engine": "engine/main.jsx"}
+  },
+  "mcp": {"mode": "on_demand", "server": "mcp/server.py", "dependencies": "python-standard-library-only"},
+  "safety": {"overwrite_default": false, "max_unchanged_retries": 2, "require_project_root_for_mcp": true},
+  "verification_states": ["unavailable", "detected", "configured", "smoke_tested", "verified"]
+}

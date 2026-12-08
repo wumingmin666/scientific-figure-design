@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "version": "GS-001",
+  "design_brief_version": "DB-001",
+  "mode": "whole_figure",
+  "canvas": {"width_px": 1600, "height_px": 900, "background": "#FFFFFF"},
+  "regions": [],
+  "objects": [],
+  "references": [],
+  "prompt_sections": {
+    "task": "Create a clean concept preview for later vector reconstruction.",
+    "scientific_content": "Compile only from scientific-content.json.",
+    "composition": "Compile only from design-brief.json.",
+    "output": "PNG concept preview; not a data-bearing publication figure."
+  },
+  "negative_constraints": ["No fabricated labels or measurements", "No illegible decorative text"],
+  "acceptance_checks": ["All required entities represented", "All directed relations point correctly", "Elements are separable for vector reconstruction"],
+  "max_auto_retries": 2
+}

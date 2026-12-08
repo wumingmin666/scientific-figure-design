@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "figure-project-001",
+  "accepted_gate_c": false,
+  "artifacts": [],
+  "fonts": [],
+  "placed_assets": [],
+  "provenance": [],
+  "disclosures": [],
+  "validation_report": "models/validation-report.json",
+  "unverified_items": ["Populate only from observed validation results"]
+}

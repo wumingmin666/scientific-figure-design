@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "version": "FS-001",
+  "source_versions": {"scientific_content": "SC-001", "design_brief": "DB-001", "approved_concept": "CONCEPT-001"},
+  "document": {"units": "pt", "width": 720, "height": 405, "color_mode": "RGB", "color_profile": null, "layers_order": ["00_METADATA", "01_BACKGROUND", "02_STRUCTURE", "03_CONNECTORS", "04_TEXT", "05_RASTERS", "06_ANNOTATIONS", "99_REFERENCE"]},
+  "tokens": {
+    "colors": {"background": "#FFFFFF", "text": "#1F2937", "primary": "#2563EB"},
+    "typography": {"family": "Arial", "body_pt": 8, "heading_pt": 10},
+    "strokes": {"default_pt": 0.75},
+    "spacing": {"unit_pt": 4}
+  },
+  "layers": [
+    {"id": "L-00", "name": "00_METADATA", "visible": false, "locked": true, "printable": false},
+    {"id": "L-02", "name": "02_STRUCTURE", "visible": true, "locked": false, "printable": true},
+    {"id": "L-03", "name": "03_CONNECTORS", "visible": true, "locked": false, "printable": true},
+    {"id": "L-04", "name": "04_TEXT", "visible": true, "locked": false, "printable": true}
+  ],
+  "objects": [],
+  "connectors": [],
+  "assets": [],
+  "exports": [
+    {"format": "AI", "path": "reconstruction/figure-v001.ai", "dpi": null, "transparent": null},
+    {"format": "PNG", "path": "exports/figure-v001.png", "dpi": 300, "transparent": false}
+  ]
+}

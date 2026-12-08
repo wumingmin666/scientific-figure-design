@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "figure-project-001",
+  "name": "Untitled scientific figure",
+  "phase": "phase_1_discussion",
+  "status": "active",
+  "active_versions": {
+    "scientific_content": null,
+    "design_brief": null,
+    "generation_spec": null,
+    "concept": null,
+    "revision": null,
+    "figure_spec": null,
+    "publication_profile": null,
+    "validation_report": null
+  },
+  "approvals": [
+    {"gate": "A", "status": "pending", "scope": {"artifacts": [], "actions": ["generate_concepts"]}, "approved_at": null, "evidence": "", "invalidated_by": []},
+    {"gate": "B", "status": "pending", "scope": {"artifacts": [], "actions": ["reconstruct_in_illustrator"]}, "approved_at": null, "evidence": "", "invalidated_by": []},
+    {"gate": "C", "status": "pending", "scope": {"artifacts": [], "actions": ["accept_delivery"]}, "approved_at": null, "evidence": "", "invalidated_by": []}
+  ],
+  "artifacts": [],
+  "adapter_state": {"route": "none", "capability": "unavailable", "evidence": []},
+  "blocking_reasons": [],
+  "updated_at": "2000-01-01T00:00:00Z"
+}
