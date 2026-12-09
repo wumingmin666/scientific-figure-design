@@ -14,6 +14,8 @@ Never convert `detected` into “working” without a smoke test. Never claim Il
 
 ## Selection order
 
+Huatu drawing mode and freeicon candidate search do not change this order. They prepare reconstruction decisions and assets; they are not Illustrator transports.
+
 1. Reuse an already connected, verified Illustrator interface when available.
 2. On Windows use `adapters/native/windows/run-illustrator.ps1`, which launches/attaches through COM and calls the shared JSX engine.
 3. On macOS use `adapters/native/macos/run-illustrator.applescript` through `osascript` and the same JSX engine.

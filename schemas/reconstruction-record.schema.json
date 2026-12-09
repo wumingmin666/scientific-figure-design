@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/scientific-figure-design/reconstruction-record.schema.json",
+  "title": "Phase 4 Reconstruction Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "version", "source_versions", "frozen_design", "analysis", "asset_records", "drawing", "phase5_ready", "phase5_scope", "blocking_reasons"],
+  "$defs": {
+    "bbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height", "coordinate_space"],
+      "properties": {
+        "x": {"type": "number"}, "y": {"type": "number"},
+        "width": {"type": "number", "exclusiveMinimum": 0},
+        "height": {"type": "number", "exclusiveMinimum": 0},
+        "coordinate_space": {"enum": ["normalized", "reference_px", "document"]}
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain", "status", "evidence"],
+      "properties": {
+        "domain": {"enum": ["semantic", "structural", "style", "license", "security", "editability"]},
+        "status": {"enum": ["passed", "failed", "warning", "not_run"]},
+        "evidence": {"type": "array", "items": {"type": "string"}},
+        "reason_not_run": {"type": ["string", "null"]}
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source", "source_asset_id", "source_url", "downloaded_path", "rendered_path", "actual_rendered", "license", "reviews"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^CAND-[0-9]{3,}$"},
+        "source": {"type": "string", "minLength": 1},
+        "source_asset_id": {"type": "string", "minLength": 1},
+        "source_url": {"type": ["string", "null"]},
+        "downloaded_path": {"type": "string", "minLength": 1},
+        "rendered_path": {"type": ["string", "null"]},
+        "actual_rendered": {"type": "boolean"},
+        "sha256": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"},
+        "license": {
+          "type": "object", "additionalProperties": false,
+          "required": ["name", "status", "source_url", "attribution"],
+          "properties": {
+            "name": {"type": ["string", "null"]},
+            "status": {"enum": ["verified", "requires_attribution", "restricted", "unknown"]},
+            "source_url": {"type": ["string", "null"]},
+            "attribution": {"type": ["string", "null"]}
+          }
+        },
+        "reviews": {"type": "array", "items": {"$ref": "#/$defs/review"}}
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {"const": "1.1.0"},
+    "version": {"type": "string", "pattern": "^RR-[0-9]{3,}$"},
+    "source_versions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["scientific_content", "design_brief", "approved_concept"],
+      "properties": {"scientific_content": {"type": "string"}, "design_brief": {"type": "string"}, "approved_concept": {"type": "string"}}
+    },
+    "frozen_design": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "sha256", "typography_authority"],
+      "properties": {
+        "version": {"type": "string"},
+        "sha256": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"},
+        "typography_authority": {"const": "design_brief_and_user"}
+      }
+    },
+    "analysis": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mode", "status", "render_or_write_performed", "reference_paths", "object_inventory"],
+      "properties": {
+        "mode": {"const": "huatu_analysis_only"},
+        "status": {"enum": ["not_started", "completed", "unavailable", "failed"]},
+        "render_or_write_performed": {"const": false},
+        "reference_paths": {"type": "array", "items": {"type": "string"}},
+        "object_inventory": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "object_id", "category", "scientific_ids", "bbox", "semantic_requirement", "structural_requirement", "style_requirement", "editability_requirement", "complexity", "asset_record_id"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^INV-[0-9]{3,}$"},
+              "object_id": {"type": "string", "pattern": "^(OBJ|TXT|IMG|CONN)-[0-9]{3,}$"},
+              "category": {"enum": ["native_shape", "text", "connector", "chart", "complex_icon", "placed_raster", "decoration"]},
+              "scientific_ids": {"type": "array", "items": {"type": "string"}},
+              "bbox": {"$ref": "#/$defs/bbox"},
+              "semantic_requirement": {"type": "string"},
+              "structural_requirement": {"type": "string"},
+              "style_requirement": {"type": "string"},
+              "editability_requirement": {"type": "string"},
+              "complexity": {"enum": ["simple", "complex"]},
+              "asset_record_id": {"type": ["string", "null"], "pattern": "^ASSET-[0-9]{3,}$"}
+            }
+          }
+        }
+      }
+    },
+    "asset_records": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "inventory_id", "strategy", "search", "adaptation", "custom_redraw", "final_decision", "approved_asset_path", "sha256", "local_validation"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^ASSET-[0-9]{3,}$"},
+          "inventory_id": {"type": "string", "pattern": "^INV-[0-9]{3,}$"},
+          "strategy": {"enum": ["freeicon_then_huatu", "huatu_custom_redraw", "native_vector", "approved_existing"]},
+          "search": {
+            "type": "object", "additionalProperties": false,
+            "required": ["status", "rounds", "stop_reason", "selected_candidate_id"],
+            "properties": {
+              "status": {"enum": ["not_required", "in_progress", "stopped"]},
+              "rounds": {
+                "type": "array", "maxItems": 3,
+                "items": {
+                  "type": "object", "additionalProperties": false,
+                  "required": ["round", "query", "sources", "candidates"],
+                  "properties": {
+                    "round": {"type": "integer", "minimum": 1, "maximum": 3},
+                    "query": {"type": "string", "minLength": 1},
+                    "sources": {"type": "array", "items": {"type": "string"}},
+                    "novel_search_rationale": {"type": ["string", "null"]},
+                    "candidates": {"type": "array", "items": {"$ref": "#/$defs/candidate"}}
+                  },
+                  "allOf": [{"if": {"properties": {"round": {"const": 3}}, "required": ["round"]}, "then": {"required": ["novel_search_rationale"], "properties": {"novel_search_rationale": {"type": "string", "minLength": 1}}}}]
+                }
+              },
+              "stop_reason": {"enum": ["suitable_candidate", "no_new_direction", "max_rounds", "not_required"]},
+              "selected_candidate_id": {"type": ["string", "null"], "pattern": "^CAND-[0-9]{3,}$"}
+            }
+          },
+          "adaptation": {
+            "type": ["object", "null"],
+            "required": ["actions", "output_path", "sha256", "reviews"],
+            "properties": {
+              "actions": {"type": "array", "items": {"enum": ["recolor", "stroke_normalization", "simplify", "crop_viewbox", "minor_geometry"]}},
+              "output_path": {"type": "string"},
+              "sha256": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"},
+              "reviews": {"type": "array", "items": {"$ref": "#/$defs/review"}}
+            },
+            "additionalProperties": false
+          },
+          "custom_redraw": {
+            "type": ["object", "null"],
+            "required": ["mode", "output_path", "sha256", "actual_rendered", "rendered_path", "reviews"],
+            "properties": {
+              "mode": {"const": "huatu_custom_redraw"},
+              "output_path": {"type": "string"},
+              "sha256": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"},
+              "actual_rendered": {"type": "boolean"},
+              "rendered_path": {"type": ["string", "null"]},
+              "reviews": {"type": "array", "items": {"$ref": "#/$defs/review"}}
+            },
+            "additionalProperties": false
+          },
+          "final_decision": {"enum": ["approved_freeicon", "approved_huatu_redraw", "native_vector", "approved_existing", "pending"]},
+          "approved_asset_path": {"type": ["string", "null"]},
+          "sha256": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"},
+          "local_validation": {
+            "type": "object", "additionalProperties": false,
+            "required": ["status", "context_preview_path", "overlay_path", "diff_path", "evidence"],
+            "properties": {
+              "status": {"enum": ["passed", "failed", "not_run"]},
+              "context_preview_path": {"type": ["string", "null"]},
+              "overlay_path": {"type": ["string", "null"]},
+              "diff_path": {"type": ["string", "null"]},
+              "evidence": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "drawing": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mode", "status", "frozen_design_version", "approved_asset_record_ids", "illustrator_adapter_route", "ai_path", "illustrator_preview_path", "overlay_path", "diff_path", "local_regions", "evidence"],
+      "properties": {
+        "mode": {"enum": ["huatu_drawing", "not_started", "unavailable"]},
+        "status": {"enum": ["not_started", "executed", "unavailable", "failed"]},
+        "frozen_design_version": {"type": "string"},
+        "approved_asset_record_ids": {"type": "array", "items": {"type": "string", "pattern": "^ASSET-[0-9]{3,}$"}},
+        "illustrator_adapter_route": {"enum": ["none", "connected", "windows_com", "macos_applescript", "bundled_mcp", "manual"]},
+        "ai_path": {"type": ["string", "null"]},
+        "illustrator_preview_path": {"type": ["string", "null"]},
+        "overlay_path": {"type": ["string", "null"]},
+        "diff_path": {"type": ["string", "null"]},
+        "local_regions": {"type": "array", "items": {"type": "object", "required": ["id", "status", "evidence"], "properties": {"id": {"type": "string"}, "status": {"enum": ["passed", "failed", "not_run"]}, "evidence": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false}},
+        "evidence": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "phase5_ready": {"type": "boolean"},
+    "phase5_scope": {"enum": ["blocked", "full", "limited_unexecuted"]},
+    "blocking_reasons": {"type": "array", "items": {"type": "string"}}
+  }
+}

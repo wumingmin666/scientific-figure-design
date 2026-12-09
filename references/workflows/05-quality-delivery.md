@@ -6,7 +6,7 @@ Verify the actual editable document and exports for scientific accuracy, visual 
 
 ## Validation inputs
 
-Load the actual source document, rendered preview, exports, authoritative JSON models, publication profile, source assets, execution logs, and font/license information. A clean `figure-spec.json` does not prove a clean `.ai`, PDF, SVG, or PNG.
+Load the actual source document, rendered preview, exports, authoritative JSON models, `reconstruction-record.json`, publication profile, source assets, execution logs, and font/license information. A clean `figure-spec.json` or asset-search record does not prove a clean `.ai`, PDF, SVG, or PNG.
 
 ## Validation domains
 
@@ -25,6 +25,8 @@ Inspect layer names, object IDs, native text, grouped components, clipping masks
 ### Publication and provenance
 
 Check dimensions, resolution, accepted formats, file-size limits, color mode/profile, font embedding/outlining policy, line-width minimums, AI disclosure, third-party licenses, and source traceability. Record access dates for external rules.
+
+Cross-check every placed/adapted asset against its approved reconstruction record: source, original and derivative hashes, license/attribution, security review, actual-render evidence, local validation, and Huatu redraw provenance. An unresolved license, security, or editability review is major or critical according to its delivery impact.
 
 ### Export integrity
 

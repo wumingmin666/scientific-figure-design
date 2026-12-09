@@ -6,6 +6,9 @@
     "macos": {"runner": "native/macos/run-illustrator.applescript", "transport": "AppleScript", "engine": "engine/main.jsx"}
   },
   "mcp": {"mode": "on_demand", "server": "mcp/server.py", "dependencies": "python-standard-library-only"},
+  "external_tools_lock": "external-tools.lock.json",
+  "external_tools_role": "asset analysis/search only; never an Illustrator adapter replacement",
+  "configuration_policy": "never_overwrite_user_configuration_without_explicit_authority",
   "safety": {"overwrite_default": false, "max_unchanged_retries": 2, "require_project_root_for_mcp": true},
   "verification_states": ["unavailable", "detected", "configured", "smoke_tested", "verified"]
 }

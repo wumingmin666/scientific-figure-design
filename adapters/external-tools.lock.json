@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "verified_at": "2026-12-09",
+  "configuration_policy": "Do not install, downgrade, or overwrite user MCP/skill configuration without explicit authority.",
+  "tools": {
+    "huatu": {
+      "repository": "https://github.com/ccxx1835/huatu-skill",
+      "version": "1.1.0",
+      "pin_kind": "documented_workflow_version",
+      "required_capabilities": ["analysis_only", "object_bbox_inventory", "drawing_mode", "illustrator_overlay_diff"]
+    },
+    "freeicon-mcp": {
+      "repository": "https://github.com/Bencibr/freeicon-mcp",
+      "package": "freeicon-mcp@0.1.4",
+      "version": "0.1.4",
+      "pin_kind": "reported_runtime_version",
+      "required_capabilities": ["i_search_all", "i_download", "g_validate", "i_version"]
+    }
+  }
+}

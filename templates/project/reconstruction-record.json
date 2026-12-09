@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.1.0",
+  "version": "RR-001",
+  "source_versions": {"scientific_content": "SC-001", "design_brief": "DB-001", "approved_concept": "CONCEPT-001"},
+  "frozen_design": {"version": "DB-001", "sha256": null, "typography_authority": "design_brief_and_user"},
+  "analysis": {"mode": "huatu_analysis_only", "status": "not_started", "render_or_write_performed": false, "reference_paths": [], "object_inventory": []},
+  "asset_records": [],
+  "drawing": {
+    "mode": "not_started", "status": "not_started", "frozen_design_version": "DB-001",
+    "approved_asset_record_ids": [], "illustrator_adapter_route": "none", "ai_path": null,
+    "illustrator_preview_path": null, "overlay_path": null, "diff_path": null,
+    "local_regions": [], "evidence": []
+  },
+  "phase5_ready": false,
+  "phase5_scope": "blocked",
+  "blocking_reasons": ["Phase 4 analysis, asset approval, Illustrator rendering, and verification have not run."]
+}

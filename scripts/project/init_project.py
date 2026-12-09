@@ -23,7 +23,7 @@ def main() -> int:
     if target.exists() and any(target.iterdir()):
         raise SystemExit(f"Refusing to initialize non-empty directory: {target}")
     (target / "models").mkdir(parents=True, exist_ok=True)
-    for name in ("sources", "concepts", "reconstruction", "exports", "logs", "delivery"):
+    for name in ("sources", "concepts", "assets", "reconstruction", "exports", "logs", "delivery"):
         (target / name).mkdir(exist_ok=True)
     for template in TEMPLATES.glob("*.json"):
         destination = target / ("project-state.json" if template.name == "project-state.json" else f"models/{template.name}")

@@ -110,7 +110,10 @@
         } else if (model.type === "ellipse") {
             item = layer.pathItems.ellipse(top, left, width, height);
         } else if (model.type === "text") {
-            item = layer.textFrames.pointText([left, top]);
+            var textAnchorX = left;
+            if (model.text_layout && model.text_layout.horizontal_alignment === "center") { textAnchorX = left + (width / 2); }
+            else if (model.text_layout && model.text_layout.horizontal_alignment === "right") { textAnchorX = left + width; }
+            item = layer.textFrames.pointText([textAnchorX, top]);
             item.contents = model.content || "";
             item.textRange.characterAttributes.size = Number((model.style && model.style.font_size) || token(spec, "typography", "body_pt", 8));
             var family = (model.style && model.style.font_family) || token(spec, "typography", "family", null);
@@ -119,6 +122,15 @@
                 catch (fontError) { warnings.push("Font unavailable for " + model.id + ": " + family); }
             }
             item.textRange.characterAttributes.fillColor = hexColor((model.style && model.style.fill) || token(spec, "colors", "text", "#1F2937"));
+            if (model.text_layout) {
+                if (model.text_layout.horizontal_alignment === "center") { item.textRange.paragraphAttributes.justification = Justification.CENTER; }
+                else if (model.text_layout.horizontal_alignment === "right") { item.textRange.paragraphAttributes.justification = Justification.RIGHT; }
+                else if (model.text_layout.horizontal_alignment === "left") { item.textRange.paragraphAttributes.justification = Justification.LEFT; }
+                if (model.text_layout.orientation !== "horizontal") { warnings.push("Text " + model.id + " requires Huatu native " + model.text_layout.orientation + " construction; base engine created horizontal point text."); }
+                if (model.text_layout.vertical_alignment === "middle" && model.text_layout.visual_center_target_id) { warnings.push("Text " + model.id + " requires post-render visible-bounds centering against " + model.text_layout.visual_center_target_id + "; no blind baseline shift was applied."); }
+            } else {
+                warnings.push("Text " + model.id + " has no explicit text_layout; Illustrator default alignment was preserved.");
+            }
         } else if (model.type === "placed_raster") {
             var asset = assets[model.asset_id];
             if (!asset) { throw new Error("Missing asset definition for " + model.id + ": " + model.asset_id); }

@@ -2,7 +2,7 @@
 
 ## Core models
 
-The eight JSON models are intentionally non-overlapping authorities:
+The nine JSON models are intentionally non-overlapping authorities:
 
 | Model | Owns | Must not own |
 |---|---|---|
@@ -11,6 +11,7 @@ The eight JSON models are intentionally non-overlapping authorities:
 | Design Brief | approved visual structure, hierarchy, style, locks | duplicate scientific definitions |
 | Generation Spec | prompt regions, references, generation mode, concept checks | independent design decisions |
 | Revision | feedback interpretation, change plan, lineage, diffs | canonical current design |
+| Reconstruction Record | Phase 4 object inventory, bounded asset search/review, Huatu drawing handoff, Illustrator render evidence | canonical scientific facts or exact vector geometry |
 | Figure Spec | artboards, coordinates, objects, layers, connectors, assets, export profiles | inferred scientific truth |
 | Publication Profile | venue/output constraints and evidence | figure content |
 | Validation Report | executed checks, evidence, issues, release decision | intended but unexecuted checks |
@@ -19,7 +20,7 @@ The Illustrator document is the authority for the actual editable object state a
 
 ## Dependency graph
 
-`scientific-content` and `publication-profile` feed `design-brief`; those feed `generation-spec`; approved concept plus all upstream models feed `figure-spec`; actual source/exports plus all authorities feed `validation-report`. `project-state` indexes versions and marks downstream models stale.
+`scientific-content` and `publication-profile` feed `design-brief`; those feed `generation-spec`; the approved concept and frozen Design Brief feed the Phase 4 `reconstruction-record`; the record's approved assets plus all upstream models feed `figure-spec`; actual source/exports plus all authorities feed `validation-report`. `project-state` indexes versions and marks downstream models stale.
 
 When a source version changes, traverse this graph and set dependent entries to `stale`. Do not mutate an approved historical version in place.
 
@@ -48,6 +49,7 @@ Transitions requiring explicit approval: `awaiting_gate_a → phase_2_generation
 - claims/equations: `CLM-###`, `EQ-###`
 - visual objects: `OBJ-###`, `TXT-###`, `IMG-###`
 - connectors: `CONN-###`
+- reconstruction inventory/assets/candidates: `INV-###`, `ASSET-###`, `CAND-###`
 - revisions/issues/checks: `REV-###`, `ISS-###`, `CHK-###`
 
 IDs are never reassigned. Deleted objects remain in history with a tombstone or removed-version record.
@@ -66,6 +68,7 @@ figure-project/
 │   ├── design-brief.json
 │   ├── generation-spec.json
 │   ├── revision.json
+│   ├── reconstruction-record.json
 │   ├── figure-spec.json
 │   ├── publication-profile.json
 │   └── validation-report.json

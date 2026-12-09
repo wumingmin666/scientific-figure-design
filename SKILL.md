@@ -30,7 +30,7 @@ Read only the current phase guide plus resources needed for the task:
 - Phase 4: [references/workflows/04-reconstruction.md](references/workflows/04-reconstruction.md)
 - Phase 5: [references/workflows/05-quality-delivery.md](references/workflows/05-quality-delivery.md)
 
-For shared data ownership and transitions, read [references/technical/data-model.md](references/technical/data-model.md). For local Illustrator execution, read [references/technical/illustrator-adapters.md](references/technical/illustrator-adapters.md). For validation severity and release gates, read [references/technical/validation-rules.md](references/technical/validation-rules.md). Read design or domain references only when the current figure needs them.
+For shared data ownership and transitions, read [references/technical/data-model.md](references/technical/data-model.md). In Phase 4, read [references/technical/huatu-freeicon.md](references/technical/huatu-freeicon.md) before sourcing or redrawing complex icons, and read [references/technical/illustrator-adapters.md](references/technical/illustrator-adapters.md) before local Illustrator execution. For validation severity and release gates, read [references/technical/validation-rules.md](references/technical/validation-rules.md). Read design or domain references only when the current figure needs them.
 
 ## Five-phase workflow
 
@@ -54,9 +54,11 @@ When the user accepts the concept, freeze a version and prepare a reconstruction
 
 ### Phase 4 — Editable vector reconstruction
 
-Confirm Gate B, inspect available execution interfaces, and initialize the least invasive viable adapter. Convert the approved design to `figure-spec.json`, using stable object IDs, design tokens, explicit geometry, connector semantics, named layers, and reconstruction methods (`native_vector`, `parameterized`, `placed_raster`, or justified `image_trace`). Render checkpoints and compare them to the approved concept and Scientific Content Model.
+Confirm Gate B, then run Huatu in analysis-only mode: create a complete object inventory with reference-space bounding boxes without drawing, modifying files, or launching Illustrator. For each complex icon, use the bounded freeicon candidate workflow in `references/technical/huatu-freeicon.md`; approve only an actually rendered candidate that passes semantic, structural, style, license, security, and editability review. Adapt and recheck a near match, or use Huatu custom redraw when no candidate is suitable. Record the evidence in `reconstruction-record.json`.
 
-Do not silently install an interface. Discover existing adapters first; use the bundled native adapter by default; provision the bundled MCP only when its persistent tool interface is useful and the user authorizes required configuration changes. A generated `.jsx` file is not proof of Illustrator execution.
+After local asset validation, freeze the approved asset set with the already frozen design and enter Huatu drawing mode. Inspect available execution interfaces and initialize the least invasive viable Illustrator adapter. Convert the approved design to `figure-spec.json`, using stable object IDs, design tokens, explicit geometry, connector semantics, named layers, per-text alignment, and reconstruction methods (`native_vector`, `parameterized`, `placed_raster`, or justified `image_trace`). Render through Illustrator, then compare its actual export with the frozen concept using overlay, diff, and local-region checks before Phase 5.
+
+Huatu is a reconstruction workflow, and freeicon is an asset-search interface; neither replaces the Illustrator adapter. Do not silently install an interface or rewrite user MCP configuration. Discover existing adapters first; use the bundled native adapter by default; provision the bundled Illustrator MCP only when its persistent tool interface is useful and the user authorizes required configuration changes. A generated `.jsx` file is not proof of Illustrator execution.
 
 ### Phase 5 — Quality, export, and delivery
 
@@ -94,6 +96,7 @@ Use the schemas in `schemas/` and start from `templates/project/`. Keep one auth
 | approved layout, style, locks | `design-brief.json` |
 | image-generation regions and prompts | `generation-spec.json` |
 | feedback, diffs, version lineage | `revision.json` |
+| Phase 4 inventory, asset search/review, drawing evidence | `reconstruction-record.json` |
 | exact vector objects and geometry | `figure-spec.json` |
 | venue/export constraints | `publication-profile.json` |
 | executed checks and release decision | `validation-report.json` |
@@ -107,6 +110,8 @@ When an authority changes, mark dependent artifacts stale rather than updating m
 - Use deterministic plotting for data-bound charts and retain data/code provenance.
 - Use Illustrator or an equivalent editable-vector path only after Gate B. Prefer a connected/native interface already available; otherwise use the bundled native adapter. Load the MCP server only for repeated structured execution, inspection, or export operations.
 - Use raster elements only where they are scientifically justified or impractical to reconstruct, and keep them atomic, named, traceable, and replaceable.
+- Use freeicon only for bounded candidate search and retrieval of complex icons. Render and review candidate files locally before approval; search metadata or SVG markup alone is insufficient.
+- Use Huatu analysis-only mode before asset decisions and Huatu drawing mode only after the frozen design and approved asset set are recorded. The Design Brief and user typography override Huatu defaults: never globally center text or replace an approved font/alignment merely because a helper workflow has a default.
 
 ## Default adapter initialization
 

@@ -20,6 +20,7 @@
         "generation_spec": {"type": ["string", "null"]},
         "concept": {"type": ["string", "null"]},
         "revision": {"type": ["string", "null"]},
+        "reconstruction_record": {"type": ["string", "null"]},
         "figure_spec": {"type": ["string", "null"]},
         "publication_profile": {"type": ["string", "null"]},
         "validation_report": {"type": ["string", "null"]}

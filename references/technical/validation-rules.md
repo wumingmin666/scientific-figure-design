@@ -21,10 +21,13 @@ Every check has `status`: `passed`, `failed`, `warning`, `not_run`, or `not_appl
 4. Editable source opens, contains named layers/objects, and is not a single flattened full-canvas raster.
 5. Text is readable at target size and not overset/clipped.
 6. Placed assets resolve and include provenance/license metadata.
-7. Requested exports open independently and match artboard bounds.
-8. Publication constraints with `required=true` pass or are explicitly reported as blocking.
-9. Delivery artifacts have hashes and version identifiers.
-10. Adapter and Illustrator claims match observed evidence.
+7. Every complex icon has a current reconstruction record; any freeicon candidate stayed within the search budget, was actually rendered, and passed semantic, structural, style, license, security, editability, and local-context checks.
+8. Every `figure-spec.json` asset links to an approved reconstruction asset record; adapted originals and approved derivatives remain separately versioned.
+9. Huatu drawing used the frozen design and approved asset IDs, and typography matches per-object approved alignment rather than a global centering rule.
+10. Requested exports open independently and match artboard bounds.
+11. Publication constraints with `required=true` pass or are explicitly reported as blocking.
+12. Delivery artifacts have hashes and version identifiers.
+13. Adapter and Illustrator claims match observed evidence; overlay/diff/local checks are `not_run` when no actual Illustrator export exists.
 
 ## Scoring
 
